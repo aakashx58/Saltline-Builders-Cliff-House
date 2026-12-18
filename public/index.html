@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltline Builders — Cliff House</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap">
+<style>
+:root {
+  --sand: #EDE3D8;
+  --mist: #D6E0E5;
+  --acc: #C07A58;
+  --ink: #2A211B;
+  --dark: #15120F;
+  --lt: #F2EEE8;
+  --grey: #8E8277;
+  --u: min(calc(100vw / 1440), calc(100vh / 900));
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--dark); color: var(--lt); }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; background: none; border: 0; color: inherit; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+.site-nav {
+  position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 50;
+  display: flex; align-items: center; gap: 4px;
+  background: rgba(30, 25, 21, .94);
+  border: 1px solid rgba(242, 238, 232, .14);
+  border-radius: 999px;
+  padding: 5px 5px 5px 14px;
+  color: var(--lt);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.site-nav .mark { display: inline-flex; align-items: center; margin-right: 14px; flex-shrink: 0; }
+.site-nav .nav-link { padding: 7px 13px; opacity: .82; transition: opacity .25s; }
+.site-nav .nav-link:hover { opacity: 1; }
+.site-nav .nav-pill {
+  margin-left: 8px; background: var(--lt); color: var(--ink);
+  border-radius: 999px; padding: 7px 15px; font-weight: 500; transition: opacity .25s;
+}
+.site-nav .nav-pill:hover { opacity: .92; }
+
+.eyebrow { font-size: calc(11 * var(--u)); letter-spacing: .32em; text-transform: uppercase; color: rgba(242, 238, 232, .62); }
+.ch { display: inline-block; white-space: pre; opacity: 0; filter: blur(8px); }
+.ch.in { opacity: 1; filter: blur(0); transition: opacity .18s ease-out, filter .18s ease-out; }
+.fadeup { opacity: 0; transform: translateY(8px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+.fadeup.in { opacity: 1; transform: none; }
+.ln { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.ln > span { display: block; transform: translateY(105%); transition: transform .9s var(--ease); }
+.rv.in .ln > span { transform: none; }
+.rv.in .ln:nth-child(2) > span { transition-delay: .05s; }
+.rv.in .ln:nth-child(3) > span { transition-delay: .1s; }
+
+#hero { position: relative; height: 330vh; background: var(--sand); }
+#hero .stick { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+#hero .media { position: absolute; inset: 0; }
+#heroPlate, #heroCv {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 72% 50%; display: block;
+}
+#heroCv { opacity: 0; }
+#hero .scrimL {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(237, 227, 216, .9) 0%, rgba(237, 227, 216, .78) 30%, rgba(237, 227, 216, 0) 50%);
+}
+#hero .scrim {
+  display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none;
+  background: linear-gradient(0deg, rgba(237, 227, 216, .95) 0%, rgba(237, 227, 216, .9) 48%, rgba(237, 227, 216, 0) 100%);
+}
+#cells { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+#hero .copy { position: absolute; left: calc(100 * var(--u)); top: calc(330 * var(--u)); width: calc(560 * var(--u)); z-index: 4; }
+#hero .copy.copyB { left: auto; right: calc(90 * var(--u)); width: calc(600 * var(--u)); text-align: right; pointer-events: none; }
+#hero .copy.copyB.on { pointer-events: auto; }
+#hero .copy p.s { font-size: calc(14.5 * var(--u)); line-height: 1.62; color: var(--grey); max-width: calc(330 * var(--u)); margin-bottom: calc(46 * var(--u)); }
+#hero .copy.copyB p.s { margin-left: auto; }
+#hero h1.split { font-weight: 300; font-size: calc(62 * var(--u)); line-height: 1.12; letter-spacing: -.025em; }
+#hero h1.split .l1 { display: block; color: #8B7F74; }
+#hero h1.split .l2 { display: block; color: var(--ink); font-weight: 500; }
+#hero .cta { margin-top: calc(34 * var(--u)); display: flex; align-items: center; justify-content: flex-end; gap: calc(22 * var(--u)); font-size: calc(13.5 * var(--u)); }
+#hero .cta .btn { background: var(--ink); color: var(--sand); border-radius: 999px; padding: calc(12 * var(--u)) calc(22 * var(--u)); font-weight: 500; white-space: nowrap; transition: opacity .25s; }
+#hero .cta .btn:hover { opacity: .9; }
+#hero .cta .link { color: var(--grey); white-space: nowrap; transition: color .25s; }
+#hero .cta .link:hover { color: var(--ink); }
+
+#proof { padding: calc(190 * var(--u)) calc(100 * var(--u)) calc(40 * var(--u)); background: var(--dark); }
+#proof .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+#proof h2 { font-weight: 400; font-size: calc(64 * var(--u)); line-height: 1.05; letter-spacing: -.03em; }
+#proof h2 .dim { color: rgba(242, 238, 232, .55); }
+#proof h2 .dim em { font-style: normal; color: var(--acc); }
+#proof .top > p { max-width: calc(360 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.6; color: rgba(242, 238, 232, .6); }
+#proof .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: calc(70 * var(--u)); border: 1px solid rgba(242, 238, 232, .14); border-radius: calc(12 * var(--u)); overflow: hidden; }
+#proof .stat { padding: calc(26 * var(--u)) calc(28 * var(--u)); }
+#proof .stat + .stat { border-left: 1px solid rgba(242, 238, 232, .14); }
+#proof .stat b { display: block; font-weight: 500; font-size: calc(30 * var(--u)); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+#proof .stat span { display: block; margin-top: 8px; font-size: calc(10.5 * var(--u)); letter-spacing: .24em; text-transform: uppercase; color: rgba(242, 238, 232, .5); }
+
+#gallery { position: relative; background: var(--dark); }
+#gallery .stick { position: sticky; top: 0; height: 100vh; overflow: hidden; perspective: 1400px; }
+#gallery .track { position: absolute; inset: 0; transform-style: preserve-3d; }
+#gallery .slide { position: absolute; top: 0; left: 0; height: 100%; width: 80vw; will-change: transform; }
+#gallery .slide .txt { position: absolute; left: 8vw; top: 50%; transform: translateY(-50%); width: 27vw; }
+#gallery .slide h3 { font-weight: 500; font-size: calc(64 * var(--u)); line-height: .98; letter-spacing: -.02em; text-transform: uppercase; margin: calc(18 * var(--u)) 0 calc(30 * var(--u)); min-height: 1.96em; }
+#gallery .slide hr { border: 0; border-top: 1px solid rgba(242, 238, 232, .18); margin-bottom: calc(18 * var(--u)); }
+#gallery .slide .val { font-size: calc(32 * var(--u)); font-weight: 400; color: var(--acc); font-variant-numeric: tabular-nums; margin: calc(8 * var(--u)) 0 calc(20 * var(--u)); }
+#gallery .slide p { font-size: calc(14 * var(--u)); line-height: 1.6; color: rgba(242, 238, 232, .66); max-width: calc(330 * var(--u)); }
+#gallery .slide .more { display: inline-block; margin-top: calc(34 * var(--u)); font-size: calc(11 * var(--u)); letter-spacing: .26em; border-bottom: 1px solid rgba(242, 238, 232, .4); padding-bottom: 4px; color: var(--lt); transition: border-color .25s; }
+#gallery .slide .more:hover { border-bottom-color: var(--lt); }
+#gallery .slide .card { position: absolute; left: 41vw; top: 0; bottom: 0; margin: auto 0; width: 44vw; height: min(62vh, 34vw); border-radius: calc(14 * var(--u)); overflow: hidden; background: #222; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); will-change: transform; }
+#gallery .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(242, 238, 232, .08); z-index: 4; }
+#gallery .prog > i { display: block; height: 100%; width: 0%; background: var(--acc); }
+.garr { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: rgba(242, 238, 232, .7); z-index: 4; transition: color .2s; }
+.garr:hover { color: var(--lt); }
+.garr.prev { left: 2vw; }
+.garr.next { right: 2vw; }
+
+#process { border-top: 1px solid rgba(242, 238, 232, .1); background: var(--dark); }
+#process .intro { padding: calc(170 * var(--u)) calc(100 * var(--u)) calc(40 * var(--u)); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+#process .intro h2 { font-weight: 400; font-size: calc(60 * var(--u)); line-height: 1.06; letter-spacing: -.03em; }
+#process .intro h2 .dim { color: rgba(242, 238, 232, .55); }
+#process .intro h2 .dim em { font-style: normal; color: var(--acc); }
+#process .intro p { max-width: calc(340 * var(--u)); font-size: calc(14 * var(--u)); line-height: 1.6; color: rgba(242, 238, 232, .6); }
+.proc { display: grid; grid-template-columns: 1fr 1fr; padding: 0 calc(100 * var(--u)); }
+.stage { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; max-width: calc(460 * var(--u)); }
+.stage .stHead { display: flex; align-items: center; gap: 14px; }
+.stage .stHead b { background: var(--acc); color: var(--dark); font-weight: 600; font-size: calc(12 * var(--u)); padding: 4px 7px; border-radius: 3px; }
+.stage h3 { font-weight: 500; font-size: calc(46 * var(--u)); line-height: 1.08; letter-spacing: -.025em; margin: calc(22 * var(--u)) 0; }
+.stage p { font-size: calc(14.5 * var(--u)); line-height: 1.62; color: rgba(242, 238, 232, .66); }
+.stage ul { list-style: none; margin-top: calc(22 * var(--u)); }
+.stage li { display: flex; align-items: center; gap: 14px; font-size: calc(11 * var(--u)); letter-spacing: .24em; text-transform: uppercase; color: rgba(242, 238, 232, .75); padding: calc(7 * var(--u)) 0; }
+.stage li::before { content: ''; width: 22px; height: 1px; background: var(--acc); flex-shrink: 0; }
+.pcol { position: relative; }
+.pcard { position: sticky; top: calc(50vh - min(30vh, 19vw)); height: min(60vh, 38vw); border-radius: calc(14 * var(--u)); overflow: hidden; margin-left: calc(40 * var(--u)); background: #222; }
+.pcard .lay { position: absolute; inset: 0; background-repeat: no-repeat; }
+.pcard .lay.wipe { clip-path: inset(0 0 0 100%); z-index: 2; }
+.pcard .lay.wipe.go { clip-path: inset(0 0 0 0); transition: clip-path .36s cubic-bezier(.65, 0, .35, 1); }
+.pcard .cap { position: absolute; left: calc(18 * var(--u)); bottom: calc(18 * var(--u)); z-index: 3; background: rgba(21, 18, 15, .82); border-radius: calc(8 * var(--u)); padding: calc(9 * var(--u)) calc(14 * var(--u)); font-size: calc(10.5 * var(--u)); letter-spacing: .24em; text-transform: uppercase; line-height: 1.5; color: var(--lt); }
+
+.strip { height: calc(14 * var(--u)); background: var(--sand); }
+#band { position: relative; height: 100vh; overflow: hidden; background: #1d1a1a; clip-path: inset(0); }
+#band .img { position: fixed; left: 0; right: 0; top: -5vh; height: 110vh; background-size: cover; background-position: 62% 50%; will-change: transform; }
+#band .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(10, 9, 9, .45), rgba(10, 9, 9, 0) 55%), linear-gradient(0deg, rgba(10, 9, 9, .4), rgba(10, 9, 9, 0) 45%); }
+#band .wash { position: absolute; inset: 0; pointer-events: none; background: var(--sand); opacity: .55; }
+#band h2 { position: absolute; left: calc(100 * var(--u)); bottom: calc(80 * var(--u)); font-weight: 500; font-size: calc(92 * var(--u)); line-height: .98; letter-spacing: -.03em; text-transform: uppercase; color: var(--lt); z-index: 2; }
+#band .st { position: absolute; right: calc(100 * var(--u)); bottom: calc(86 * var(--u)); text-align: right; z-index: 2; }
+#band .st b { display: block; font-weight: 500; font-size: calc(40 * var(--u)); font-variant-numeric: tabular-nums; }
+#band .st span { display: block; margin-top: 6px; font-size: calc(10.5 * var(--u)); letter-spacing: .26em; text-transform: uppercase; opacity: .7; }
+
+@media (max-width: 820px), (orientation: portrait) {
+  :root { --u: calc(100vw / 760); }
+  .site-nav { top: 12px; font-size: 11px; }
+  .site-nav .nav-link { padding: 6px; }
+  .site-nav .nav-pill { padding: 7px 11px; }
+  #hero .scrimL { display: none; }
+  #hero .scrim { display: block; }
+  #heroPlate { object-position: 74% 50%; }
+  #hero .copy, #hero .copy.copyB { left: 6vw; right: 6vw; top: auto; bottom: 9vh; width: auto; text-align: left; }
+  #hero .copy.copyB p.s { margin-left: 0; }
+  #hero .copy.copyB .cta { justify-content: flex-start; }
+  #hero h1.split { font-size: max(34px, calc(62 * var(--u))); }
+  #hero .copy p.s { font-size: max(13px, calc(14.5 * var(--u))); max-width: 80vw; margin-bottom: 22px; }
+  #hero .cta { font-size: 13px; gap: 16px; margin-top: 22px; }
+  #hero .cta .btn { padding: 11px 18px; }
+  #proof { padding: 120px 6vw 30px; }
+  #proof .top { flex-direction: column; align-items: flex-start; gap: 20px; }
+  #proof h2 { font-size: max(36px, calc(64 * var(--u))); }
+  #proof .stats { grid-template-columns: 1fr 1fr; }
+  #proof .stat { border-left: 0; border-top: 1px solid rgba(242, 238, 232, .14); padding: 20px 18px; }
+  #proof .stat:nth-child(1), #proof .stat:nth-child(2) { border-top: 0; }
+  #proof .stat:nth-child(even) { border-left: 1px solid rgba(242, 238, 232, .14); }
+  #proof .stat b { font-size: 22px; }
+  #proof .stat span { font-size: 10px; letter-spacing: .18em; }
+  #gallery .slide { width: 100vw; }
+  #gallery .slide .txt { left: 7vw; top: 12vh; transform: none; width: 86vw; }
+  #gallery .slide h3 { font-size: max(34px, calc(64 * var(--u))); margin: 10px 0 14px; }
+  #gallery .slide .val { font-size: 24px; margin: 4px 0 10px; }
+  #gallery .slide p { font-size: 13px; }
+  #gallery .slide .more { margin-top: 16px; }
+  #gallery .slide .card { left: 7vw; width: 86vw; top: auto; bottom: 8vh; height: 38vh; margin: 0; }
+  .garr { display: none; }
+  #process .intro { flex-direction: column; align-items: flex-start; gap: 20px; padding: 110px 6vw 20px; }
+  #process .intro h2 { font-size: max(34px, calc(60 * var(--u))); }
+  .proc { display: flex; flex-direction: column; padding: 0 6vw 42vh; }
+  .pcol { order: -1; position: sticky; top: 64px; height: 0; z-index: 2; }
+  .pcard { position: relative; top: 0; height: 34vh; margin-left: 0; }
+  .stage { padding-top: 40vh; max-width: none; }
+  .stage h3 { font-size: max(28px, calc(46 * var(--u))); }
+  #band h2 { left: 6vw; bottom: 16vh; font-size: max(38px, calc(92 * var(--u))); }
+  #band .st { left: 6vw; right: auto; bottom: 7vh; text-align: left; }
+  #band .st b { font-size: 26px; }
+  #band .img { background-position: 80% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch, .fadeup, .ln > span { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+  #cells { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Primary">
+  <a href="#hero" class="mark" aria-label="Saltline Builders">
+    <svg viewBox="0 0 26 14" width="26" height="14" fill="none">
+      <path d="M1 9c3-5 5-5 8 0s5 5 8 0 5-5 8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </a>
+  <a href="#process" class="nav-link">Process</a>
+  <a href="#proof" class="nav-link">Services</a>
+  <a href="#gallery" class="nav-link">Projects</a>
+  <a href="#band" class="nav-link">FAQ</a>
+  <a href="#band" class="nav-pill">Get a quote</a>
+</nav>
+
+<section id="hero">
+  <div class="stick">
+    <div class="media">
+      <img id="heroPlate" alt="Architectural sketch of a half-built concrete villa on a sea cliff" referrerpolicy="no-referrer">
+      <canvas id="heroCv"></canvas>
+    </div>
+    <div class="scrimL"></div>
+    <div class="scrim"></div>
+    <canvas class="cells" id="cells"></canvas>
+
+    <div class="copy copyA">
+      <p class="s fadeup">Custom homes, built for coastal living. Timeless design, natural materials, and a commitment to lasting quality.</p>
+      <h1 class="split">
+        <span class="l1">Walls of stone</span>
+        <span class="l2">and open sea —</span>
+      </h1>
+    </div>
+
+    <div class="copy copyB">
+      <p class="s fadeup">From first survey to final handover, one team builds your home on the cliff edge and stands behind it for decades.</p>
+      <h1 class="split">
+        <span class="l1">— and a home</span>
+        <span class="l2">that’s built to stay.</span>
+      </h1>
+      <div class="cta fadeup">
+        <a class="btn" href="#band">Request a quote</a>
+        <a class="link" href="#gallery">See our work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="top">
+    <h2 class="rv">
+      <span class="ln"><span>Built, signed off,</span></span>
+      <span class="ln dim"><span>and standing <em>today.</em></span></span>
+    </h2>
+    <p class="fadeup">A cross-section of recent work on the coast — private villas, terraced retreats and restorations. Every project is real, every figure is the contract value as signed.</p>
+  </div>
+  <div class="stats">
+    <div class="stat fadeup"><b>€24,000,000+</b><span>Value delivered</span></div>
+    <div class="stat fadeup"><b>140+</b><span>Homes completed</span></div>
+    <div class="stat fadeup"><b>22 yrs</b><span>On the coast</span></div>
+    <div class="stat fadeup"><b>98%</b><span>On-time handover</span></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="stick">
+    <div class="track" id="galleryTrack"></div>
+    <button class="garr prev" type="button" aria-label="Previous project">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+        <path d="M12.5 4 6.5 10l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button class="garr next" type="button" aria-label="Next project">
+      <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+        <path d="M7.5 4l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <div class="prog"><i></i></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="intro">
+    <h2 class="rv">
+      <span class="ln"><span>A skeleton becomes a home,</span></span>
+      <span class="ln dim"><span>one careful <em>stage at a time.</em></span></span>
+    </h2>
+    <p class="fadeup">We plan, build and finish in-house, so every stage is handed to the next by the same people who will hand you the keys.</p>
+  </div>
+  <div class="proc">
+    <div class="stages" id="stagesCol"></div>
+    <div class="pcol">
+      <div class="pcard">
+        <div class="lay"></div>
+        <div class="cap">Cliff House<br>Completed 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"></div>
+
+<section id="band">
+  <div class="img"></div>
+  <div class="shade"></div>
+  <div class="wash"></div>
+  <h2 class="rv">
+    <span class="ln"><span>Cliff House</span></span>
+    <span class="ln"><span>Built for a higher life</span></span>
+  </h2>
+  <div class="st fadeup">
+    <b>140+</b>
+    <span>HOMES COMPLETED</span>
+  </div>
+</section>
+
+<script>
+(() => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+
+  const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+  const H = (u, w) => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=' + w + '&q=85';
+  const ASSETS = {
+    plate: H(CDN + 'hf_20261211_091429_cd32b187-b886-487e-a3bd-445c4f4c09cf.png', 2560),
+    gallery: H(CDN + 'hf_20261211_091400_d96c2f2d-88e6-4e09-8dca-34af356060e3.png', 1600),
+    process: H(CDN + 'hf_20261211_091403_907c1310-d2e2-4d83-9f67-623cd096170e.png', 1600),
+    band: H(CDN + 'hf_20261211_091407_3a5e19ff-1859-45a5-9215-a92b39bdf22b.png', 2560),
+    build: CDN + 'hf_20261211_103652_486a9bb0-be56-46eb-802b-06dc5a156977.mp4'
+  };
+
+  const CELL = 0.494, PITCH = 0.506, TOTAL_FRAMES = 250;
+  const GLYPHS = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const clamp = (v, min = 0, max = 1) => v < min ? min : v > max ? max : v;
+  const smoothstep = x => x * x * (3 - 2 * x);
+  const easeIO = x => 0.5 - 0.5 * Math.cos(Math.PI * clamp(x, 0, 1));
+  const isSmall = () => innerWidth <= 820 || innerHeight > innerWidth;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const PROJECTS = [
+    { title: ['Cliff', 'House'], value: 2140000, text: 'A modern coastal villa with panoramic sea views, natural textures and seamless indoor-outdoor living on a dramatic clifftop site.', cell: [0, 0] },
+    { title: ['Sun', 'Terrace'], value: 3480000, text: 'A low limestone house stepping down the headland, built around an infinity pool that faces the evening sun.', cell: [1, 0] },
+    { title: ['Olive', 'Steps'], value: 1760000, text: 'Two stacked whitewashed floors with deep shaded balconies, set among old olive trees and dry-stone terraces.', cell: [0, 1] },
+    { title: ['Cypress', 'Court'], value: 1290000, text: 'A quiet courtyard villa with blue-grey shutters and hand-laid stone walls, restored and extended for a family.', cell: [1, 1] }
+  ];
+
+  const STAGES = [
+    { badge: '01', label: 'Stage / Design', heading: ['It starts on paper,', 'not on the cliff.'], text: 'Surveys, structure and permits come first. We draw the house around the rock, the wind and the view before a single stake goes in.', items: ['Site survey', 'Design & permits', 'Fixed price'], cell: [0, 0], cap: 'Site survey 2022' },
+    { badge: '02', label: 'Stage / Structure', heading: ['We get the bones', 'right first.'], text: 'Foundations anchored into the limestone, a concrete frame poured in stages and inspected at every floor.', items: ['Foundations', 'Concrete frame', 'Roof & shell'], cell: [1, 0], cap: 'Shell complete 2023' },
+    { badge: '03', label: 'Stage / Build', heading: ['From foundation', 'to final detail.'], text: 'We manage every stage with precision and care — from site preparation and structural work to finishes that bring your home to life.', items: ['Structure & shell', 'Interiors & finishes', 'Final handover'], cell: [0, 1], cap: 'Completed 2024' },
+    { badge: '04', label: 'Stage / Handover', heading: ['Done means', 'signed off.'], text: 'Snagging closed, certificates filed, keys handed over — and a ten-year structural warranty that starts the day you move in.', items: ['Snagging & sign-off', 'Certificates & docs', 'Warranty & aftercare'], cell: [1, 1], cap: 'Handed over 2024' }
+  ];
+
+  function sizeSheet(el, col, row) {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    const S = Math.max(w, h) / CELL;
+    el.style.backgroundRepeat = 'no-repeat';
+    el.style.backgroundSize = S + 'px ' + S + 'px';
+    el.style.backgroundPosition = (-(col * PITCH * S) - (S * CELL - w) / 2) + 'px ' + (-(row * PITCH * S) - (S * CELL - h) / 2) + 'px';
+  }
+
+  // Build Gallery DOM
+  const galleryTrack = document.getElementById('galleryTrack');
+  PROJECTS.forEach((p, i) => {
+    const s = document.createElement('div');
+    s.className = 'slide';
+    s.innerHTML =
+      '<div class="txt">' +
+      '<div class="eyebrow">Project 0' + (i + 1) + ' / 04</div>' +
+      '<h3>' + p.title[0] + '<br>' + p.title[1] + '</h3>' +
+      '<hr>' +
+      '<div class="eyebrow">Project value</div>' +
+      '<div class="val">€' + p.value.toLocaleString('en-US') + '</div>' +
+      '<p>' + p.text + '</p>' +
+      '<a class="more eyebrow" href="#process">View project →</a>' +
+      '</div><div class="card"></div>';
+    galleryTrack.appendChild(s);
+  });
+
+  // Build Process stages DOM
+  const stagesCol = document.getElementById('stagesCol');
+  STAGES.forEach(st => {
+    const d = document.createElement('div');
+    d.className = 'stage';
+    d.innerHTML =
+      '<div class="stHead fadeup"><b>' + st.badge + '</b><span class="eyebrow">' + st.label + '</span></div>' +
+      '<h3 class="rv"><span class="ln"><span>' + st.heading[0] + '</span></span><span class="ln"><span>' + st.heading[1] + '</span></span></h3>' +
+      '<p class="fadeup">' + st.text + '</p>' +
+      '<ul class="fadeup">' + st.items.map(it => '<li>' + it + '</li>').join('') + '</ul>';
+    stagesCol.appendChild(d);
+  });
+
+  // Split Hero headlines into chars
+  document.querySelectorAll('#hero .split > span').forEach(ln => {
+    const txt = ln.textContent;
+    ln.textContent = '';
+    for (const c of txt) {
+      const sp = document.createElement('span');
+      sp.className = 'ch';
+      sp.textContent = c;
+      ln.appendChild(sp);
+    }
+  });
+
+  const heroEl = document.getElementById('hero');
+  const heroPlate = document.getElementById('heroPlate');
+  const heroCv = document.getElementById('heroCv');
+  const heroCtx = heroCv.getContext('2d');
+  const scrimL = document.querySelector('#hero .scrimL');
+  const cellsCv = document.getElementById('cells');
+  const cellsCtx = cellsCv.getContext('2d');
+  const copyA = document.querySelector('.copyA');
+  const copyB = document.querySelector('.copyB');
+
+  const galleryEl = document.getElementById('gallery');
+  const slides = Array.from(document.querySelectorAll('#gallery .slide'));
+  const cards = slides.map(s => s.querySelector('.card'));
+  const txts = slides.map(s => s.querySelector('.txt'));
+  const slideTitles = slides.map(s => s.querySelector('h3'));
+  const slideVals = slides.map(s => s.querySelector('.val'));
+  const progBar = document.querySelector('#gallery .prog > i');
+
+  const processEl = document.getElementById('process');
+  const stageEls = Array.from(document.querySelectorAll('#process .stage'));
+  const pcardEl = document.querySelector('#process .pcard');
+  const capEl = document.querySelector('#process .cap');
+
+  const bandEl = document.getElementById('band');
+  const bandImg = document.querySelector('#band .img');
+  const bandWash = document.querySelector('#band .wash');
+
+  heroPlate.src = ASSETS.plate;
+  cards.forEach((c, i) => {
+    c.style.backgroundImage = 'url("' + ASSETS.gallery + '")';
+    sizeSheet(c, PROJECTS[i].cell[0], PROJECTS[i].cell[1]);
+  });
+  const initLay = pcardEl.querySelector('.lay');
+  initLay.style.backgroundImage = 'url("' + ASSETS.process + '")';
+  initLay.dataset.col = '0';
+  initLay.dataset.row = '0';
+  sizeSheet(initLay, 0, 0);
+  bandImg.style.backgroundImage = 'url("' + ASSETS.band + '")';
+
+  addEventListener('resize', () => {
+    cards.forEach((c, i) => sizeSheet(c, PROJECTS[i].cell[0], PROJECTS[i].cell[1]));
+    pcardEl.querySelectorAll('.lay').forEach(l => sizeSheet(l, +l.dataset.col, +l.dataset.row));
+  });
+
+  const blockTimers = new WeakMap();
+  function charsIn(block, on) {
+    (blockTimers.get(block) || []).forEach(clearTimeout);
+    const timers = [];
+    const lines = block.querySelectorAll('.split > span');
+    const fades = block.querySelectorAll('.fadeup');
+    if (!on) {
+      lines.forEach(ln => ln.querySelectorAll('.ch').forEach(ch => ch.classList.remove('in')));
+      fades.forEach(f => f.classList.remove('in'));
+      blockTimers.set(block, timers);
+      return;
+    }
+    if (reducedMotion) {
+      lines.forEach(ln => ln.querySelectorAll('.ch').forEach(ch => ch.classList.add('in')));
+      fades.forEach(f => f.classList.add('in'));
+      return;
+    }
+    lines.forEach((ln, li) => {
+      ln.querySelectorAll('.ch').forEach((ch, i) => {
+        timers.push(setTimeout(() => ch.classList.add('in'), li * 30 + i * 8));
+      });
+    });
+    fades.forEach((f, k) => {
+      timers.push(setTimeout(() => f.classList.add('in'), 120 + k * 120));
+    });
+    blockTimers.set(block, timers);
+  }
+
+  document.querySelectorAll('#proof .fadeup, #process .fadeup, #band .fadeup').forEach(el => {
+    if (el.classList.contains('stat')) {
+      const k = Array.from(el.parentElement.querySelectorAll('.stat')).indexOf(el);
+      el.style.transitionDelay = (k * 0.08 + 0.15) + 's';
+    } else {
+      el.style.transitionDelay = '0.1s';
+    }
+  });
+
+  const reveals = document.querySelectorAll('#proof .rv, #proof .fadeup, #process .rv, #process .fadeup, #band .rv, #band .fadeup');
+  if (reducedMotion) {
+    reveals.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.25 });
+    reveals.forEach(el => io.observe(el));
+  }
+
+  // Bar reveal
+  let introDone = false;
+  const GC = isSmall() ? 5 : 10;
+  const BAR = 280;
+  const STAG = isSmall() ? 90 : 52;
+  const DUR = (GC - 1) * STAG + BAR;
+
+  function drawCells(ms) {
+    const W = innerWidth, H = innerHeight;
+    if (cellsCv.width !== W || cellsCv.height !== H) { cellsCv.width = W; cellsCv.height = H; }
+    cellsCtx.clearRect(0, 0, W, H);
+    cellsCtx.fillStyle = '#F4EDE4';
+    for (let c = 0; c < GC; c++) {
+      const p = easeIO(clamp((ms - c * STAG) / BAR));
+      if (p < 1) {
+        const x0 = Math.round(c * W / GC);
+        const x1 = Math.round((c + 1) * W / GC);
+        const y0 = Math.round(p * H);
+        cellsCtx.fillRect(x0, y0, x1 - x0, H - y0);
+      }
+    }
+  }
+
+  let introStarted = false;
+  function startIntro() {
+    if (introStarted) return;
+    introStarted = true;
+    if (reducedMotion) {
+      cellsCv.style.display = 'none';
+      introDone = true;
+      charsIn(copyA, true);
+      return;
+    }
+    setTimeout(() => {
+      const t0 = performance.now();
+      const tick = now => {
+        const ms = now - t0;
+        drawCells(ms);
+        if (ms < DUR) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, 150);
+    setTimeout(() => { introDone = true; }, 150 + DUR - 250);
+    setTimeout(() => { cellsCv.style.display = 'none'; }, 150 + DUR + 100);
+  }
+
+  if (reducedMotion) {
+    startIntro();
+  } else {
+    drawCells(0);
+    if (heroPlate.complete && heroPlate.naturalWidth > 0) startIntro();
+    else {
+      heroPlate.addEventListener('load', startIntro, { once: true });
+      heroPlate.addEventListener('error', startIntro, { once: true });
+      setTimeout(startIntro, 2500);
+    }
+  }
+
+  // Worker decode pipeline
+  const workerSrc = `
+    self.onmessage = async (ev) => {
+      const { url, w, h } = ev.data;
+      if (typeof VideoDecoder === 'undefined') { self.postMessage({ err: true }); return; }
+      try { importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js'); }
+      catch (e) { self.postMessage({ err: true }); return; }
+      const encSrc = 'const cv=new OffscreenCanvas(' + w + ',' + h + ');const ctx=cv.getContext("2d");self.onmessage=async e=>{const{idx,bmp}=e.data;try{ctx.drawImage(bmp,0,0,' + w + ',' + h + ');bmp.close();const blob=await cv.convertToBlob({type:"image/jpeg",quality:.88});self.postMessage({idx,blob});}catch(err){try{bmp.close();}catch(_){}self.postMessage({idx,err:true});}};';
+      let encoders = null, encUrl = null, localCv = null, localCtx = null;
+      if (typeof Worker !== 'undefined') {
+        try {
+          encUrl = URL.createObjectURL(new Blob([encSrc], { type: 'text/javascript' }));
+          encoders = [new Worker(encUrl), new Worker(encUrl), new Worker(encUrl), new Worker(encUrl)];
+        } catch (e) { encoders = null; }
+      }
+      if (!encoders && typeof OffscreenCanvas !== 'undefined') {
+        localCv = new OffscreenCanvas(w, h);
+        localCtx = localCv.getContext('2d');
+      }
+      const mp4 = MP4Box.createFile();
+      const queue = [];
+      let qHead = 0, decoder = null, outIdx = 0, outstanding = 0, fetchDone = false, flushing = false, flushed = false, aborted = false;
+      function checkDone() {
+        if (flushed && outstanding === 0 && !aborted) {
+          aborted = true;
+          if (encoders) { encoders.forEach(x => x.terminate()); if (encUrl) URL.revokeObjectURL(encUrl); }
+          self.postMessage({ done: true });
+        }
+      }
+      function checkFlush() {
+        if (fetchDone && qHead >= queue.length && decoder && !flushing && !aborted) {
+          flushing = true;
+          decoder.flush().then(() => { flushed = true; checkDone(); }).catch(() => { aborted = true; self.postMessage({ err: true }); });
+        }
+      }
+      function pump() {
+        if (aborted || !decoder || decoder.state !== 'configured') return;
+        while (qHead < queue.length && outstanding <= 16 && decoder.decodeQueueSize <= 6) {
+          const s = queue[qHead++];
+          try {
+            decoder.decode(new EncodedVideoChunk({
+              type: s.is_sync ? 'key' : 'delta',
+              timestamp: Math.round((s.cts * 1e6) / s.timescale),
+              duration: Math.round((s.duration * 1e6) / s.timescale),
+              data: s.data
+            }));
+          } catch (e) { aborted = true; self.postMessage({ err: true }); return; }
+        }
+        checkFlush();
+      }
+      if (encoders) {
+        encoders.forEach(enc => {
+          enc.onmessage = e => {
+            outstanding--;
+            if (e.data && e.data.blob) self.postMessage({ idx: e.data.idx, blob: e.data.blob });
+            pump(); checkDone();
+          };
+        });
+      }
+      mp4.onError = () => { if (!aborted) { aborted = true; self.postMessage({ err: true }); } };
+      mp4.onReady = info => {
+        const track = info.videoTracks && info.videoTracks[0];
+        if (!track) { aborted = true; self.postMessage({ err: true }); return; }
+        const trak = mp4.getTrackById(track.id);
+        let description;
+        for (const entry of trak.mdia.minf.stbl.stsd.entries) {
+          const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+          if (box) {
+            const DS = typeof DataStream !== 'undefined' ? DataStream : MP4Box.DataStream;
+            const stream = new DS(undefined, 0, DS.BIG_ENDIAN);
+            box.write(stream);
+            description = new Uint8Array(stream.buffer, 8);
+            break;
+          }
+        }
+        decoder = new VideoDecoder({
+          output: frame => {
+            const idx = outIdx++; outstanding++;
+            createImageBitmap(frame).then(bmp => {
+              frame.close();
+              if (encoders) encoders[idx % 4].postMessage({ idx, bmp }, [bmp]);
+              else if (localCtx && localCv) {
+                localCtx.drawImage(bmp, 0, 0, w, h); bmp.close();
+                localCv.convertToBlob({ type: 'image/jpeg', quality: .88 }).then(blob => {
+                  outstanding--; self.postMessage({ idx, blob }); pump(); checkDone();
+                });
+              }
+              pump();
+            }).catch(() => { try { frame.close(); } catch (_) {} outstanding--; pump(); checkDone(); });
+          },
+          error: () => { if (!aborted) { aborted = true; self.postMessage({ err: true }); } }
+        });
+        const cfg = { codec: track.codec, codedWidth: track.video.width, codedHeight: track.video.height };
+        if (description) cfg.description = description;
+        decoder.configure(cfg);
+        mp4.setExtractionOptions(track.id, null, { nbSamples: 60 });
+        mp4.start();
+      };
+      mp4.onSamples = (_id, _u, samples) => { for (let i = 0; i < samples.length; i++) queue.push(samples[i]); pump(); };
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        if (!res.ok) throw 0;
+        const reader = res.body.getReader();
+        let offset = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          const ab = value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength);
+          ab.fileStart = offset; offset += ab.byteLength;
+          mp4.appendBuffer(ab);
+        }
+        mp4.flush(); fetchDone = true; pump(); checkFlush();
+      } catch (e) { if (!aborted) { aborted = true; self.postMessage({ err: true }); } }
+    };
+  `;
+
+  const build = { slots: new Array(TOTAL_FRAMES), avail: 0, ready: false, done: false, warmed60: false };
+  const cache = new Map();
+  const inFlight = new Set();
+  const MAX_CACHE = isSmall() ? 48 : 96;
+  let onScreenA = -1, onScreenB = -1, currentShownFrame = 0, currentTargetFrame = 0;
+
+  function evict() {
+    while (cache.size > MAX_CACHE) {
+      let removed = false;
+      for (const k of cache.keys()) {
+        if (k !== onScreenA && k !== onScreenB) {
+          const bmp = cache.get(k);
+          cache.delete(k);
+          bmp.close();
+          removed = true;
+          break;
+        }
+      }
+      if (!removed) break;
+    }
+  }
+
+  function pumpBitmaps() {
+    if (inFlight.size >= 6) return;
+    const small = isSmall();
+    const s = clamp(Math.floor(currentShownFrame), 0, TOTAL_FRAMES - 1);
+    const t = clamp(Math.round(currentTargetFrame), 0, TOTAL_FRAMES - 1);
+    const dir = t >= s ? 1 : -1;
+    const ahead = small ? 16 : 30;
+    const seen = new Set();
+    const want = [];
+    const push = idx => { if (idx >= 0 && idx < TOTAL_FRAMES && !seen.has(idx)) { seen.add(idx); want.push(idx); } };
+    push(s); push(s + 1);
+    for (let i = s; dir > 0 ? i <= t : i >= t; i += dir) push(i);
+    for (let k = 1; k <= ahead; k++) push(t + k * dir);
+    for (let b = 1; b <= 3; b++) push(s - b);
+    if (build.warmed60) for (let w = 0; w < 60; w++) push(w);
+
+    for (const idx of want) {
+      if (inFlight.size >= 6) break;
+      const blob = build.slots[idx];
+      if (!blob || cache.has(idx) || inFlight.has(idx)) continue;
+      inFlight.add(idx);
+      createImageBitmap(blob).then(bmp => {
+        inFlight.delete(idx);
+        cache.delete(idx);
+        cache.set(idx, bmp);
+        evict();
+        pumpBitmaps();
+      }).catch(() => { inFlight.delete(idx); pumpBitmaps(); });
+    }
+  }
+
+  const worker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: 'text/javascript' })));
+  worker.onmessage = e => {
+    const d = e.data;
+    if (d.done || d.err) { build.done = true; return; }
+    build.slots[d.idx] = d.blob;
+    while (build.avail < TOTAL_FRAMES && build.slots[build.avail]) build.avail++;
+    build.ready = build.avail > 4;
+    if (!build.warmed60 && build.avail >= 60) build.warmed60 = true;
+    pumpBitmaps();
+  };
+  worker.postMessage({ url: ASSETS.build, w: isSmall() ? 1280 : 1600, h: isSmall() ? 720 : 900 });
+
+  let lastNow = performance.now(), tShow = 0, copyAState = false, copyBState = false, lastDrawKey = '', hasDrawn = false;
+  function heroFrame(now) {
+    const dt = clamp((now - lastNow) / 1000, 0, 0.05);
+    lastNow = now;
+    const rect = heroEl.getBoundingClientRect();
+    const maxScroll = heroEl.offsetHeight - innerHeight;
+    const raw = maxScroll > 0 ? clamp(-rect.top / maxScroll) : 0;
+    const heroP = clamp(raw / 0.82);
+    const tTarget = heroP < 0.42 ? 6.0 * heroP / 0.42 : 6.0 + 2.6 * (heroP - 0.42) / 0.58;
+    const tAvail = build.done ? 99 : Math.max(0, (build.avail - 2) / 25);
+    const tGoal = Math.min(tTarget, tAvail);
+    const diff = tGoal - tShow;
+    if (Math.abs(diff) <= 0.002) tShow = tGoal;
+    else tShow += clamp(diff * (1 - Math.exp(-9 * dt)), -4 * dt, 4 * dt);
+
+    currentShownFrame = tShow * 25;
+    currentTargetFrame = tTarget * 25;
+    pumpBitmaps();
+
+    const small = isSmall();
+    const travel = smoothstep(clamp((tShow - 6.0) / (8.6 - 6.0 - 0.6)));
+    const ax = small ? 0.76 - 0.5 * travel : 0.72;
+
+    if (build.ready) {
+      const cw = innerWidth, ch = innerHeight;
+      if (heroCv.width !== cw || heroCv.height !== ch) { heroCv.width = cw; heroCv.height = ch; lastDrawKey = ''; }
+      const f = clamp(tShow * 25, 0, TOTAL_FRAMES - 1);
+      const f0 = Math.floor(f), f1 = Math.min(TOTAL_FRAMES - 1, f0 + 1), mix = f - f0;
+      const bmp0 = cache.get(f0), bmp1 = cache.get(f1);
+      if (bmp0) {
+        cache.delete(f0); cache.set(f0, bmp0);
+        if (bmp1) { cache.delete(f1); cache.set(f1, bmp1); }
+        onScreenA = f0; onScreenB = bmp1 ? f1 : -1;
+        const key = cw + 'x' + ch + ':' + f0 + ':' + onScreenB + ':' + Math.round(mix * 100) + ':' + Math.round(ax * 1000);
+        if (key !== lastDrawKey) {
+          lastDrawKey = key;
+          const sw = bmp0.width || (small ? 1280 : 1600), sh = bmp0.height || (small ? 720 : 900);
+          const sc = Math.max(cw / sw, ch / sh), dw = sw * sc, dh = sh * sc;
+          const dx = (cw - dw) * ax, dy = (ch - dh) * 0.5;
+          heroCtx.globalAlpha = 1; heroCtx.drawImage(bmp0, dx, dy, dw, dh);
+          if (bmp1 && mix > 0.001) { heroCtx.globalAlpha = mix; heroCtx.drawImage(bmp1, dx, dy, dw, dh); heroCtx.globalAlpha = 1; }
+          hasDrawn = true;
+        }
+      }
+    }
+
+    if (tShow > 0.02 && hasDrawn) { heroCv.style.opacity = '1'; heroPlate.style.visibility = 'hidden'; }
+    else { heroCv.style.opacity = '0'; heroPlate.style.visibility = 'visible'; }
+
+    const scrimOp = 1 - clamp((tShow - 1.2) / 2);
+    scrimL.style.opacity = scrimOp;
+    scrimL.style.visibility = scrimOp <= 0.001 ? 'hidden' : 'visible';
+
+    const aOp = 1 - clamp((heroP - 0.47) / 0.09);
+    copyA.style.opacity = aOp;
+    copyA.style.filter = aOp < 1 ? 'blur(' + ((1 - aOp) * 6).toFixed(2) + 'px)' : '';
+    copyA.style.pointerEvents = aOp > 0.05 ? 'auto' : 'none';
+    if (introDone && heroP < 0.44 && !copyAState) { copyAState = true; charsIn(copyA, true); }
+    else if (heroP > 0.56 && copyAState) { copyAState = false; charsIn(copyA, false); }
+
+    if (heroP > 0.58 && !copyBState) { copyBState = true; copyB.classList.add('on'); charsIn(copyB, true); }
+    else if (heroP <= 0.58 && copyBState) { copyBState = false; copyB.classList.remove('on'); charsIn(copyB, false); }
+  }
+
+  // Gallery
+  let activeSlide = -1;
+  const titleRafs = [0, 0, 0, 0], valRafs = [0, 0, 0, 0];
+  function scrambleTitle(idx) {
+    const el = slideTitles[idx];
+    if (titleRafs[idx]) cancelAnimationFrame(titleRafs[idx]);
+    const [l1, l2] = PROJECTS[idx].title;
+    const chars = Array.from(l1 + '\n' + l2), total = chars.length;
+    if (reducedMotion) { el.innerHTML = l1 + '<br>' + l2; return; }
+    const t0 = performance.now();
+    const step = now => {
+      const k = clamp((now - t0) / 340);
+      let html = '';
+      for (let n = 0; n < total; n++) {
+        const c = chars[n];
+        if (c === '\n') html += '<br>';
+        else if (c === ' ') html += ' ';
+        else if (n / total < k * 1.15 - 0.1 || k >= 1) html += c;
+        else html += '<span style="opacity:.55;text-shadow:' + ((1 - k) * 3).toFixed(2) + 'px 0 rgba(242,238,232,.35)">' + GLYPHS[Math.floor(Math.random() * GLYPHS.length)] + '</span>';
+      }
+      el.innerHTML = html;
+      if (k < 1) titleRafs[idx] = requestAnimationFrame(step);
+      else { el.innerHTML = l1 + '<br>' + l2; titleRafs[idx] = 0; }
+    };
+    titleRafs[idx] = requestAnimationFrame(step);
+  }
+  function countValue(idx) {
+    const el = slideVals[idx];
+    if (valRafs[idx]) cancelAnimationFrame(valRafs[idx]);
+    const targetStr = '€' + PROJECTS[idx].value.toLocaleString('en-US');
+    if (reducedMotion) { el.textContent = targetStr; return; }
+    const t0 = performance.now();
+    const step = now => {
+      const k = clamp((now - t0) / 1000);
+      let out = '';
+      for (let i = 0; i < targetStr.length; i++) {
+        const ch = targetStr[i];
+        out += (ch >= '0' && ch <= '9') ? ((i / 12 < k || k >= 1) ? ch : Math.floor(Math.random() * 10)) : ch;
+      }
+      el.textContent = out;
+      if (k < 1) valRafs[idx] = requestAnimationFrame(step);
+      else { el.textContent = targetStr; valRafs[idx] = 0; }
+    };
+    valRafs[idx] = requestAnimationFrame(step);
+  }
+  function galleryFrame() {
+    const small = isSmall(), vw = innerWidth, vh = innerHeight;
+    const pitch = small ? vw : vw * 0.8, travel = pitch * 3;
+    const h = Math.round(small ? (vh + travel) * 1.1 : vh + travel);
+    if (galleryEl.offsetHeight !== h) galleryEl.style.height = h + 'px';
+    const rect = galleryEl.getBoundingClientRect();
+    if (rect.bottom < -vh * 0.5 || rect.top > vh * 1.5) return;
+    const p = clamp(-rect.top / Math.max(1, h - vh)), x = -p * travel;
+    const rest = small ? vw / 2 : vw * 0.63;
+    slides.forEach((s, i) => {
+      const sx = i * pitch + x;
+      s.style.transform = 'translate3d(' + sx + 'px,0,0)';
+      const cl = sx + (small ? vw * 0.5 : vw * 0.63);
+      const d = (cl - rest) / vw;
+      const rot = clamp(d < 0 ? d * 120 : d * 70, -62, 32);
+      cards[i].style.transformOrigin = d < 0 ? '100% 50%' : '0% 50%';
+      cards[i].style.transform = 'perspective(' + (vw * 0.9) + 'px) rotateY(' + rot + 'deg)';
+      txts[i].style.opacity = clamp(1 - Math.abs(sx / pitch) * 1.1, 0.12, 1);
+    });
+    progBar.style.width = (p * 100).toFixed(3) + '%';
+    if (rect.top < vh * 0.5 && rect.bottom > vh * 0.5) {
+      const next = Math.round(p * 3);
+      if (next !== activeSlide) { activeSlide = next; scrambleTitle(next); countValue(next); }
+    }
+  }
+
+  // Process
+  let activeStage = -1, wipeTimer = 0;
+  function processFrame() {
+    const rect = processEl.getBoundingClientRect(), vh = innerHeight;
+    if (rect.bottom < 0 || rect.top > vh) return;
+    const small = isSmall(), mid = vh * 0.5;
+    let best = 0, bestD = Infinity;
+    stageEls.forEach((st, i) => {
+      const r = st.getBoundingClientRect();
+      const d = Math.abs((small ? r.top + 0.7 * vh : r.top + r.height / 2) - mid);
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    if (best !== activeStage) {
+      activeStage = best;
+      const stage = STAGES[best];
+      capEl.innerHTML = 'Cliff House<br>' + stage.cap;
+      const lay = document.createElement('div');
+      lay.className = 'lay wipe';
+      lay.style.backgroundImage = 'url("' + ASSETS.process + '")';
+      lay.dataset.col = stage.cell[0];
+      lay.dataset.row = stage.cell[1];
+      pcardEl.insertBefore(lay, capEl);
+      sizeSheet(lay, stage.cell[0], stage.cell[1]);
+      if (reducedMotion) {
+        lay.style.clipPath = 'inset(0 0 0 0)';
+        pcardEl.querySelectorAll('.lay').forEach(el => { if (el !== lay) el.remove(); });
+      } else {
+        requestAnimationFrame(() => requestAnimationFrame(() => lay.classList.add('go')));
+        if (wipeTimer) clearTimeout(wipeTimer);
+        wipeTimer = setTimeout(() => {
+          const all = Array.from(pcardEl.querySelectorAll('.lay')), newest = all[all.length - 1];
+          all.forEach(el => { if (el !== newest) el.remove(); });
+        }, 420);
+      }
+    }
+  }
+
+  // Band
+  function bandFrame() {
+    const rect = bandEl.getBoundingClientRect(), vh = innerHeight;
+    if (rect.bottom < 0 || rect.top > vh) return;
+    bandImg.style.transform = 'translate3d(0,' + (rect.top * 0.05) + 'px,0)';
+    bandWash.style.opacity = 0.55 * (1 - clamp((vh - rect.top) / (vh * 0.75)));
+  }
+
+  // Lenis
+  let lenis = null;
+  if (!reducedMotion) {
+    const sc = document.createElement('script');
+    sc.src = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';
+    sc.async = true;
+    sc.onload = () => { if (window.Lenis) lenis = new window.Lenis({ lerp: 0.09, wheelMultiplier: 1 }); };
+    document.head.appendChild(sc);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (!t) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(t, { duration: 1.1 });
+      else t.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  function stepGallery(delta) {
+    const rect = galleryEl.getBoundingClientRect(), maxT = Math.max(1, galleryEl.offsetHeight - innerHeight);
+    const cur = Math.round(clamp(-rect.top / maxT) * 3);
+    const target = clamp(cur + delta, 0, 3);
+    const y = scrollY + rect.top + (target / 3) * maxT;
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+    else scrollTo({ top: y, behavior: reducedMotion ? 'auto' : 'smooth' });
+  }
+  document.querySelector('.garr.prev').addEventListener('click', () => stepGallery(-1));
+  document.querySelector('.garr.next').addEventListener('click', () => stepGallery(1));
+
+  function loop(now) {
+    try { if (lenis) lenis.raf(now); } catch (_) {}
+    try { heroFrame(now); } catch (_) {}
+    try { galleryFrame(); } catch (_) {}
+    try { processFrame(); } catch (_) {}
+    try { bandFrame(); } catch (_) {}
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
