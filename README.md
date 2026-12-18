@@ -2,6 +2,8 @@
 
 Interactive coastal architecture showcase for **Saltline Builders**, tracing the construction of a clifftop concrete villa from an initial pencil-and-wash sketch to a finished, lit coastal home.
 
+<img width="2608" height="1496" alt="Macbook-Air-localhost (1)" src="https://github.com/user-attachments/assets/2ef411bf-8d70-43f3-bf6d-3373e11a8e10" />
+
 ## Features
 
 - **Load Reveal & Scroll-Scrubbed Hero**: Staggered vertical bar reveal on load followed by a worker-decoded (`mp4box` + WebCodecs `VideoDecoder`) scroll-scrubbed construction sequence with damped playback and character-blur typography transitions.
